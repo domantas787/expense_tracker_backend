@@ -315,5 +315,5 @@ Devise.setup do |config|
     jwt.secret = Rails.application.credentials.fetch(:jwt_secret){'changeme'}
     jwt.revocation_requests = [['DELETE', %r{^/users/sign_out$}]]
     jwt.expiration_time = 2.days.to_i
-    
+  end
 end
