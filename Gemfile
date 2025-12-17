@@ -48,7 +48,7 @@ end
 gem "devise", "~> 4.9"
 gem "devise-jwt", "~> 0.12.1"
 gem "rack-cors", "~> 3.0"
-gem "money-rails", "~> 1.15"
+gem "money-rails", "~> 2.0"
 gem "rspec-rails", "~> 8.0"
 gem "factory_bot_rails", "~> 6.5"
 gem "shoulda-matchers", "~> 7.0"
