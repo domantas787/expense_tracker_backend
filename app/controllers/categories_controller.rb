@@ -1,43 +1,37 @@
-class ExpensesController < ApplicationController
+class CategoriesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_expense, only: %i[show update destroy]
 
   def index
-    render json: current_user.expenses.includes(:category).recent
-  end
-
-  def show
-    render json: @expense
+    render json: current_user.categories.order(:name)
   end
 
   def create
-    expense = current_user.expenses.new(expense_params)
-    if expense.save
-      render json: expense, status: :created
+    cat = current_user.categories.new(category_params)
+    if cat.save
+      render json: cat, status: :created
     else
-      render json: { errors: expense.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: cat.errors.full_messages }, status: :unprocessable_entity
     end
   end
 
   def update
-    if @expense.update(expense_params)
-      render json: @expense
+    cat = current_user.categories.find(params[:id])
+    if cat.update(category_params)
+      render json: cat
     else
-      render json: { errors: @expense.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: cat.errors.full_messages }, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @expense.destroy
+    cat = current_user.categories.find(params[:id])
+    cat.destroy!
     head :no_content
   end
 
   private
-  def set_expense
-    @expense = current_user.expenses.find(params[:id])
-  end
 
-  def expense_params
-    params.require(:expense).permit(:category_id, :amount_cents, :currency, :description, :spent_on)
+  def category_params
+    params.require(:category).permit(:name)
   end
 end

@@ -1,11 +1,12 @@
 Rails.application.routes.draw do
   devise_for :users,
-    defaults: { format: :json },
-    controllers: {
-      registrations: 'users/registrations',
-      sessions: 'users/sessions'
-    }
+  defaults: { format: :json },
+  controllers: {
+    registrations: "users/registrations",
+    sessions: "users/sessions"
+  }
 
+  get "/analytics/summary", to: "analytics#summary", defaults: { format: :json }
   resources :categories, defaults: { format: :json }
   resources :expenses, defaults: { format: :json }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

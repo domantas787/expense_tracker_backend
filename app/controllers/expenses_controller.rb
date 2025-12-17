@@ -1,13 +1,12 @@
 class ExpensesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_expense, only: %i[show update destroy]
 
   def index
-    render json: current_user.expenses.includes(:category).recent
+    render json: current_user.expenses.includes(:category).order(spent_on: :desc)
   end
 
   def show
-    render json: @expense
+    render json: current_user.expenses.find(params[:id])
   end
 
   def create
@@ -20,24 +19,24 @@ class ExpensesController < ApplicationController
   end
 
   def update
-    if @expense.update(expense_params)
-      render json: @expense
+    expense = current_user.expenses.find(params[:id])
+    if expense.update(expense_params)
+      render json: expense
     else
-      render json: { errors: @expense.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: expense.errors.full_messages }, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @expense.destroy
+    expense = current_user.expenses.find(params[:id])
+    expense.destroy!
     head :no_content
   end
 
   private
-  def set_expense
-    @expense = current_user.expenses.find(params[:id])
-  end
 
   def expense_params
-    params.require(:expense).permit(:category_id, :amount_cents, :currency, :description, :spent_on)
+  params.require(:expense).permit(:amount_cents, :currency, :spent_on, :description, :category_id)
   end
+
 end
